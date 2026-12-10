@@ -1,0 +1,74 @@
+The validation plan has three tiers: a physics-based Monte Carlo benchmark (Tier~1), replay of redacted real autopilot logs with controlled flights (Tier~2), and an examiner study (Tier~3). This paper reports Tier~1 in full. Tiers~2 and~3 are specified in Section~\ref{sec:planned} and have not yet been run.
+
+\subsection{Tier 1: Monte Carlo Benchmark}
+\emph{Scenario generator.} The study area is a $320\times320$\,km square with the terminal point $\bz$ at its centre, divided into 6400 square cells of 4\,km. Three generic airframe classes are used: C1 (cruise 54\,km/h, maximum air range 60\,km), C2 (90\,km/h, 120\,km) and C3 (144\,km/h, 200\,km). For each incident a class is drawn uniformly; the launch point lies at a uniform bearing and at a distance of $0.25$--$0.75\,R_m$ from $\bz$; airspeed varies by 5\% (1$\sigma$); the waypoint follows (\ref{eq:wp}); and a constant wind of 0--10\,m/s blows from a uniform direction. Trajectories with $D_{\mathrm{air}}>0.95R_m$ are redrawn. The inference receives the wind with 1\,m/s error per axis and an identification output that puts 0.8 on the true class and 0.1 on each other class.
+
+\emph{Sensor and evidence models.} Each source is present with a fixed probability: GNSS home-point record 0.6, radar 0.6, endurance 1.0, terminal heading 0.9, OSINT 0.8 and environmental trace 0.7. The GNSS record is degraded to $\sigma_G=1$\,km; radar gives three fixes at random times in the middle 70\% of the flight with $\sigma_R=1$\,km; the endurance reading has 10\% error; the heading has 15$^\circ$ error; OSINT gives one to three sightings with $\sigma_O=3$\,km; and the environmental trace names one of seven ecoregions with accuracy 0.85.
+
+\emph{Corruption regimes.} Under \emph{random corruption}, each present source is replaced by a draw from its background $q_k$ with probability 0, 10, 25 or 40\%, with 200 incidents per level. Under \emph{coherent deception}, a decoy launch point is placed at the same distance from $\bz$ as the true one but rotated by 60--180$^\circ$, so it is consistent with the endurance evidence; the median separation from the true point is 94\,km. One, two or three sources are forged toward the decoy (GNSS; GNSS and OSINT; GNSS, OSINT and environmental trace), with 100 incidents per level. Physical sources (radar, endurance, heading) stay true.
+
+\emph{Inference.} We use the grid-based variant of Algorithm~\ref{alg:fusion}: all 6400 cells are enumerated, the waypoint is integrated on a $12\times12$ stratified grid over $(s,h)$, the GNSS likelihood is integrated over each cell, and EM runs for at most 15 iterations. A pilot run with 32 random waypoint samples per cell gave clean-case coverage of only 0.71; the stratified grid raised it to 0.85, which shows that quadrature error is a main source of over-confidence.
+
+\emph{Baselines and metrics.} We compare the full method (EM with the subjective logic (SL) priors of Table~\ref{tab:sources}) with: EM with flat Beta(1,1) priors; robust likelihoods with $r_k$ fixed at the prior mean (no EM); the naive product ($r_k=1$), which equals Dempster's rule with Bayesian masses; Murphy's averaging rule \cite{murphy2000}; and an \emph{oracle} that picks, after the fact, the single source with the best log score, which no real analyst could do. A split-conformal learned regressor \cite{angelopoulos2021} is left for future work. Metrics are 90\% credible-region coverage, median region area, and $C_{\mathrm{llr}}$ \cite{brummer2006} for a pair of propositions per incident: a 20\,km disk around the true launch point ($H_1$ true) and a 20\,km disk 50--150\,km away ($H_2$ true). The full run took 28\,min on four CPU cores; code, per-trial results and figure scripts are available at \url{https://github.com/khayyam2302/trace-uav-rq1}.
+
+\begin{table*}[!t]
+\centering
+\caption{Tier-1 Results: 90\% Region Coverage, Median 90\% Region Area (km$^2$) and $C_{\mathrm{llr}}$ (bits). Random Corruption: 200 Incidents per Level; Coherent Deception: 100 Incidents per Level}
+\label{tab:results}
+\footnotesize
+\begin{tabular}{l ccc ccc ccc ccc ccc}
+\toprule
+& \multicolumn{3}{c}{Clean} & \multicolumn{3}{c}{Random 25\%} & \multicolumn{3}{c}{Random 40\%} & \multicolumn{3}{c}{1 forged source} & \multicolumn{3}{c}{2 forged sources}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+Method & Cov. & Area & $C_{\mathrm{llr}}$ & Cov. & Area & $C_{\mathrm{llr}}$ & Cov. & Area & $C_{\mathrm{llr}}$ & Cov. & Area & $C_{\mathrm{llr}}$ & Cov. & Area & $C_{\mathrm{llr}}$\\
+\midrule
+TRACE (EM, SL priors) & 0.85 & 48 & 0.08 & 0.85 & 96 & 0.20 & 0.83 & 704 & 0.30 & 0.81 & 592 & 0.15 & 0.34 & 64 & 3.28 \\
+EM, flat priors & 0.84 & 48 & 0.09 & 0.78 & 64 & 0.28 & 0.71 & 200 & 0.81 & 0.79 & 504 & 0.20 & 0.30 & 56 & 7.71 \\
+Robust, fixed $r_k$ & 0.86 & 56 & 0.09 & 0.86 & 136 & 0.21 & 0.85 & 1216 & 0.30 & 0.83 & 680 & 0.17 & 0.34 & 80 & 2.89 \\
+Naive product & 0.82 & 48 & 0.05 & 0.52 & 48 & 4.49 & 0.27 & 32 & 8.73 & 0.21 & 32 & 9.80 & 0.15 & 32 & 12.65 \\
+Murphy average & 0.60 & 32 & 0.29 & 0.50 & 32 & 1.53 & 0.39 & 32 & 3.73 & 0.00 & 16 & 7.81 & 0.00 & 16 & 11.30 \\
+\midrule
+Oracle single source & 0.96 & 48 & 0.18 & 0.95 & 352 & 0.37 & 0.97 & 1792 & 0.23 & 0.97 & 11992 & 0.39 & 0.93 & 11000 & 0.60 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_robustness.pdf}
+\caption{Robustness in the Tier-1 benchmark. (a) 90\% credible-region coverage against the share of randomly corrupted sources; bands are 95\% Wilson intervals; dashed line is nominal coverage. (b) Median area of the 90\% region. (c) Coverage against the number of sources forged coherently toward a range-consistent decoy.}
+\label{fig:robust}
+\end{figure*}
+
+\subsection{Results}
+\emph{Random corruption.} Table~\ref{tab:results} and Fig.~\ref{fig:robust}(a) show the main effect. Without corruption all Bayesian variants reach 0.82--0.86 coverage with a median 90\% region of 48--56\,km$^2$ (three to four cells). As corruption rises to 40\%, naive fusion falls to 0.27 coverage while still reporting a 32\,km$^2$ region, and its $C_{\mathrm{llr}}$ grows to 8.7 bits, meaning its LRs are confidently wrong. The robust variants with subjective logic priors keep coverage at 0.78--0.86 by widening the region (Fig.~\ref{fig:robust}(b)). EM yields regions 29--42\% smaller than fixed $r_k$ at 25\% and 40\% corruption (96 against 136\,km$^2$; 704 against 1216\,km$^2$) at a cost of 0.01--0.02 in coverage. Subjective logic priors matter: with flat priors, coverage at 40\% corruption drops to 0.71 and $C_{\mathrm{llr}}$ rises from 0.30 to 0.81 bits. Murphy's rule under-covers even on clean data (0.60), because averaging single-source maps and raising the average to the $K$th power over-sharpens the result.
+
+\emph{Calibration.} Coverage on clean data is 0.85, below the nominal 0.90, and differs by class: 0.92 for C1, 0.84 for C2 and 0.81 for C3. Longer paths make the $12\times12$ waypoint grid coarser relative to the path, which points to adaptive quadrature or SMC with rejuvenation as the fix. The Tippett plot in Fig.~\ref{fig:diag}(a) shows LR distributions for both propositions; for the full method, 8\% of false propositions receive LR $>1$, against 3\% for naive fusion, but naive fusion assigns LR $<10^{-10}$ to 23\% of true propositions and the full method to none.
+
+\emph{Deception.} A single forged GNSS log is the most common real-world threat \cite{kerns2014capture,psiaki2016spoofing}. Here the full method keeps 0.81 coverage against 0.21 for naive fusion and 0.00 for Murphy's rule, by down-weighting the log that disagrees with the endurance, heading and radar evidence. Coherent forgery of two or three sources is a different matter (Fig.~\ref{fig:robust}(c)): coverage falls to 0.34 for all robust variants. Splitting by radar availability explains this. With radar present, coverage under two forged sources is 0.61 (56 incidents); without radar it is 0.00 (44 incidents), because the remaining physical evidence (range and heading) is consistent with the range-matched decoy. Reliability inference cannot recover from a forgery that is consistent with every remaining source; only independent physical evidence can.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_case.pdf}
+\caption{Case study with GNSS log and OSINT forged toward a decoy 49\,km from the true launch point (class C2, true launch 31\,km from $\bz$). (a) 90\% regions of each source alone. (b) Full-method posterior ($\log_{10}$ scale, 4 decades) with 50\% (solid) and 90\% (dashed) regions, and the naive 90\% region, which sits on the decoy. (c) Sixty trajectories drawn from the posterior with the radar fixes and forged sightings. (d) Exact Shapley values of $\log_{10}$LR for a 20\,km disk around the true launch point, with prior and posterior reliability of each source.}
+\label{fig:case}
+\end{figure*}
+
+\emph{Case study.} Fig.~\ref{fig:case} shows one incident with forged GNSS and OSINT and true radar. Alone, the forged sources point to the decoy, while radar, endurance and heading select a region south of $\bz$ (Fig.~\ref{fig:case}(a)). Naive fusion puts its whole 90\% region (16\,km$^2$) on the decoy and assigns the true region a posterior mass of $7\times10^{-120}$. The full method puts 0.87 of its mass within 20\,km of the true launch point, with a 368\,km$^2$ 90\% region. The Shapley budget (Fig.~\ref{fig:case}(d)) sums to $\log_{10}\mathrm{LR}=2.73$, which is moderately strong support on the ENFSI scale: radar contributes $+3.35$, endurance $+0.82$, the environmental trace $+0.37$ and heading $+0.25$, while the forged OSINT ($-1.45$) and GNSS ($-0.62$) pull against it. The posterior reliability of OSINT drops from 0.40 to 0.25. The GNSS reliability drops only from 0.67 to 0.60, the floor of the one-observation update noted in Section~\ref{sec:discussion}, which is why the Shapley budget, not the reliability report alone, should be read first.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_diagnostics.pdf}
+\caption{Diagnostics. (a) Tippett plot: share of incidents with LR at or above a threshold, for true ($H_1$) and false ($H_2$) propositions, under random corruption (800 incidents); LRs below $10^{-10}$ reach the numerical floor. (b) Breakdown count of the full-method finding (20\,km disk around the posterior mode) under coherent deception, split by whether the finding contains the true launch cell. (c) Detection of corrupted sources by the reliability drop $\Delta r_k$, for random corruption and coherent forgery.}
+\label{fig:diag}
+\end{figure*}
+
+\emph{Flags and breakdown counts.} The reliability drop detects randomly corrupted sources with an area under the ROC curve (AUROC) of 0.92 but coherent forgeries with only 0.56 (Fig.~\ref{fig:diag}(c)): a consistent forgery does not look unreliable. The breakdown count does not separate correct from wrong findings either (Fig.~\ref{fig:diag}(b)). Of 152 correct findings under deception, 85\% had $B(A)=1$, usually because a single precise GNSS or radar source carried them; of 148 wrong findings, 68\% had $B(A)=1$ and 32\% had $B(A)=2$, matching the number of forged sources. The breakdown count therefore measures exposure, not truth: a finding with $B(A)=1$ is one forged or mistaken source away from changing, whichever way it points. In casework, a finding with $B(A)=1$ should be reported as resting on a single source.
+
+\emph{Hypotheses.} H1 (coverage $0.90\pm0.02$) was not met: clean-case coverage was 0.85. H3 (coverage $\ge0.85$ with one corrupted source) was met for random corruption at 25\% (0.85) but not for one forged source (0.81); the comparison with naive fusion (below 0.60) held in both. H2 (sharpness) cannot be judged fairly against an oracle that picks the best source in hindsight; against it, the full method's region at 25\% corruption was 73\% smaller (96 against 352\,km$^2$) at 0.85 against 0.95 coverage. H4 (Shapley deletion fidelity) was checked only in the case study and remains to be tested at scale.
+
+\subsection{Planned Tiers 2 and 3}
+\label{sec:planned}
+\emph{Tier 2: real flight data.} Public PX4 Flight Review logs \cite{px4logs} with known take-off points will be redacted by removing the first 15--30\% of each flight, then degraded to produce radar-like fixes, terminal headings and endurance readings. Controlled sorties with instrumented multirotor and fixed-wing aircraft will add measured terminal geometry and environmental traces, and will replace the planning precisions in Table~\ref{tab:sources} with measured values. This tier tests the model-error gap that Tier~1 cannot.
+
+\emph{Tier 3: examiner study.} Forensic analysts will assess a stratified set of clean, incomplete and coherently forged cases in a within-subject design with three report formats: map only; map with reliability report; and full explanation with LRs, Shapley budgets, trajectory clusters and breakdown counts. Outcomes are accuracy on the launch region, calibration of stated confidence, and acceptance rate of decoy-driven findings. Given the Tier-1 result that flags miss coherent forgery, the key question is whether breakdown counts and Shapley budgets reduce over-trust in single-source findings.
