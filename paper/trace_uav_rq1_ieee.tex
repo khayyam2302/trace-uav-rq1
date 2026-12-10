@@ -49,6 +49,8 @@ Bayesian retrodiction, drone forensics, evidence fusion, explainable artificial 
 
 \IEEEPARstart{W}{hen} an unmanned aerial vehicle (UAV) crashes, is intercepted or is recovered after flight, forensic and defense investigators must answer three sequential questions: what is the platform, where was it launched, and who is responsible. In practice these questions are often conflated. Identifying an airframe model is treated as evidence of a known operator, which is then assumed to imply a fixed launch zone. Each step adds an unstated and untested assumption and raises the risk of misattribution in contested electromagnetic and physical environments.
 
+The question is practical. Loitering munitions and long-range one-way attack UAVs are often recovered after interception or failure, and investigative bodies are asked to state where they came from. A launch-region finding often carries more weight than the airframe identity, because many states and non-state groups field the same commercial or exported designs. Yet the evidence that bears on launch location is rarely a single clean record. Onboard storage may be destroyed on impact, external sensor tracks usually cover only part of the flight, and public reporting mixes accurate sightings with recycled or deliberately misleading material.
+
 TRACE-UAV separates attribution into three layers with separate evidence streams and bounded outputs. Platform identification (manufacturer, model and payload variant) sits in an upstream classification module. Legal and operational responsibility remains a human judgement outside the algorithm. This paper addresses the middle layer: probabilistic launch-region estimation from heterogeneous post-event forensic evidence, with calibrated uncertainty and measures of resistance to deception.
 
 Treated as an aerospace state-estimation problem, launch-origin attribution raises three challenges that conventional multi-sensor tracking and data fusion \cite{barshalom2011tracking,mahler2007fisst} do not resolve.
@@ -63,8 +65,10 @@ The contributions are as follows.
 \item \emph{A physics-coupled joint formulation.} A Bayesian posterior over launch cells, open-world launch hypotheses, backward trajectories, airframe classes and per-source reliabilities. Sources are coupled through backward kinematics and wind, not overlaid as independent heat maps.
 \item \emph{Two-layer subjective-Bayesian reliability fusion.} Subjective logic \cite{josang2016sl} maps examiner assessments of provenance and custody into Beta priors; an expectation-maximization (EM) loop over robust mixture likelihoods \cite{box1968outlier} learns source reliability from cross-source physical consistency.
 \item \emph{Forensic explainability outputs.} LRs on the European Network of Forensic Science Institutes (ENFSI) verbal scale \cite{enfsi2015}, exact Shapley attributions \cite{lundberg2017shap} over all $2^K-1$ evidence subsets, and a breakdown count giving the fewest sources whose removal overturns a launch-region finding.
-\item \emph{A Monte Carlo validation study.} A reproducible benchmark of 1800 simulated incidents under random corruption and coherent multi-source deception, with four fusion baselines and an oracle, plus a specified protocol for real-log replay and an examiner study.
+\item \emph{A reproducible validation study.} A Monte Carlo benchmark of 1100 simulated incidents under random corruption and coherent multi-source deception, with five baselines including a split-conformal learned regressor, a sensitivity analysis over 1900 further incidents, and a specified protocol for real-log replay and an examiner study.
 \end{enumerate}
+
+\FINDINGSPARA
 
 Section~II reviews related work. Section~III states the model, Section~IV the kinematic and evidence models, and Section~V the fusion algorithm. Section~VI covers conflict, deception and reporting, and Section~VII explainability. Section~VIII presents the experiments, Section~IX discusses limitations and dual-use safeguards, and Section~X concludes.
 
@@ -83,6 +87,38 @@ Bayesian sensor fusion with known covariances can collapse when one source injec
 \subsection{Evaluative Forensic Reporting and Explanation}
 Forensic guidelines \cite{enfsi2015,aitken2021} require evaluative reporting through LRs between competing propositions, with calibration measured by the log-likelihood-ratio cost $C_{\mathrm{llr}}$ \cite{brummer2006}. Shapley attributions \cite{lundberg2017shap} and conformal prediction \cite{angelopoulos2021} are used to explain inference pipelines and to give finite-sample coverage. To our knowledge, no framework combines physics-coupled backward trajectory estimation, subjective-Bayesian reliability learning, exact Shapley evidence budgets and breakdown counts for UAV launch-region attribution.
 
+\subsection{Positioning}
+Table~\ref{tab:lit} compares representative works on seven capabilities that launch-region attribution needs. Launch-point estimators for ballistic and thrusting targets \cite{lu2018thrusting,tian2022launch} estimate an origin with physical models but from a single cooperative sensor. Search reconstruction \cite{davey2016mh370} fuses heterogeneous constraints through physics but assumes the data are genuine. Robust filters \cite{huang2017student} and spoofing detectors \cite{psiaki2016spoofing} handle outliers or one attack vector, and belief-function rules \cite{murphy2000,josang2016sl} handle conflict without physics. Drone forensics tools \cite{clark2017drop,mantas2022watchmen} recover artefacts but do not fuse them. None reports calibrated LRs or per-source evidence budgets.
+
+\begin{table}[!t]
+\centering
+\caption{Capabilities of Representative Prior Work and of This Paper}
+\label{tab:lit}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{l c c c c c c c}
+\toprule
+Work & Origin & Multi-src & Physics & Advers. & Reliab. & LR & Explain.\\
+\midrule
+Clark \emph{et al.} \cite{clark2017drop} & $\circ$ & -- & -- & -- & -- & -- & -- \\
+Mantas \emph{et al.} \cite{mantas2022watchmen} & -- & -- & -- & $\circ$ & -- & -- & -- \\
+Farina \emph{et al.} \cite{farina2002ballistic} & -- & -- & \checkmark & -- & -- & -- & -- \\
+Lu \emph{et al.} \cite{lu2018thrusting} & $\circ$ & -- & \checkmark & -- & -- & -- & -- \\
+Tian \emph{et al.} \cite{tian2022launch} & \checkmark & -- & \checkmark & -- & -- & -- & -- \\
+Davey \emph{et al.} \cite{davey2016mh370} & $\circ$ & \checkmark & \checkmark & -- & -- & -- & -- \\
+Huang \emph{et al.} \cite{huang2017student} & -- & -- & \checkmark & $\circ$ & $\circ$ & -- & -- \\
+Psiaki \emph{et al.} \cite{psiaki2016spoofing} & -- & -- & -- & \checkmark & -- & -- & -- \\
+Murphy \cite{murphy2000} & -- & \checkmark & -- & $\circ$ & -- & -- & -- \\
+J{\o}sang \cite{josang2016sl} & -- & \checkmark & -- & -- & $\circ$ & -- & -- \\
+\midrule
+This paper & \checkmark & \checkmark & \checkmark & $\circ$ & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize \checkmark: addressed; $\circ$: partly addressed; --: not addressed. Origin: estimates a launch or origin point (MH370: end point); Multi-src: fuses heterogeneous sources; Physics: couples evidence through a motion model; Advers.: handles corrupted or forged inputs (this paper: single-source forgery, not coherent forgery, Section~\ref{sec:eval}); Reliab.: learns per-source reliability; LR: calibrated likelihood-ratio reporting; Explain.: per-source attribution of the result.}
+\end{table}
+
 %======================================================================
 \section{Problem Formulation}
 \label{sec:formulation}
@@ -97,7 +133,7 @@ Let $\ell$ be the launch cell, $\tau$ the trajectory to the known terminal point
 p(\ell\mid\E) \propto \sum_{m} p(m\mid\E_{\mathrm{ID}}) \iint p(\ell)\,p(\tau\mid\ell,m)\\
 \times\prod_{k=1}^{K}\big[r_k\,f_k(e_k\mid\tau,m)+(1-r_k)\,q_k(e_k)\big]\,p(\mathbf{r})\,d\tau\,d\mathbf{r},
 \end{multline}
-where $f_k$ is the physical likelihood of source $k$ and $q_k$ a broad background density that carries no location information. The symbol $r_k$ denotes the mixture weight throughout. Inferring $\mathbf{r}$ jointly with $\ell$ lets the model discount a source that conflicts with the rest and report that it did so. The prior $p(\ell)$ is weak and physical (slope, surface type, track access). Territorial control and actor presence are excluded, so the estimate cannot encode a presumed answer to the responsibility question.
+where $f_k$ is the physical likelihood of source $k$ and $q_k$ a broad background density that carries no location information. The symbol $r_k$ denotes the mixture weight throughout. Each bracket is Huber's $\varepsilon$-contamination model \cite{huber1964robust} with $\varepsilon_k=1-r_k$: the observation comes from the physical model with probability $r_k$ and from an arbitrary contaminating process otherwise. Choosing $q_k$ as the least informative density on the observation space makes the contamination carry no location information, so a corrupted source neither attracts nor repels the posterior. Inferring $\mathbf{r}$ jointly with $\ell$ lets the model discount a source that conflicts with the rest and report that it did so. The prior $p(\ell)$ is weak and physical (slope, surface type, track access). Territorial control and actor presence are excluded, so the estimate cannot encode a presumed answer to the responsibility question.
 
 %======================================================================
 \section{Kinematic and Evidence Models}
@@ -158,7 +194,7 @@ Two further rules apply. \emph{Visibility:} absence of a radar track counts as e
 \begin{figure*}[!t]
 \centering
 \resizebox{\textwidth}{!}{\input{fig1_body}}
-\caption{Overview of the launch-region module. (1) The examiner's provenance and custody assessments, the recovered evidence, and the identified airframe class with wind enter the model. (2) Trust priors, backward flight simulation from the impact point and an EM re-weighting loop (dashed box) jointly estimate the launch region and the reliability $r_k$ of each source. (3) The report gives the launch-region map with likelihood ratios, a Shapley evidence budget and a robustness check, which return to the examiner.}
+\caption{Overview of the proposed launch-region attribution module.}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -192,6 +228,26 @@ Algorithm~\ref{alg:fusion} gives the inference. Particles $(\ell^{(i)},\bw^{(i)}
 \end{algorithmic}
 \end{algorithm}
 
+\emph{EM derivation.} Introduce latent indicators $z_k\in\{0,1\}$, with $z_k=1$ when source $k$ follows its physical model and $p(z_k=1)=r_k$. The complete-data log posterior is
+\begin{multline}
+\log p(\E,\mathbf{z},\mathbf{r}\mid\theta)=\sum_k\big[z_k\log r_kf_k+(1-z_k)\log(1-r_k)q_k\big]\\
++\sum_k\big[(\alpha_k-1)\log r_k+(\beta_k-1)\log(1-r_k)\big]+\text{const},
+\end{multline}
+with $\theta=(\ell,\tau,m)$. The E-step averages over $\theta$ and $\mathbf{z}$ under the current weights, giving $\gamma_k=\mathbb{E}[z_k\mid\E,\hat{\mathbf{r}}]$ (line 7 of Algorithm~\ref{alg:fusion}). The M-step maximizes $(\alpha_k-1+\gamma_k)\log r_k+(\beta_k-\gamma_k)\log(1-r_k)$, whose maximizer is line 8. Each iteration does not decrease $p(\mathbf{r}\mid\E)$ \cite{dempster1977em}.
+
+\emph{Bounded influence.} The robust term limits how far any one source can move the posterior.
+
+\textbf{Proposition 1.} For fixed $\hat r_k\in(0,1)$, source $k$ changes the posterior odds between any two hypotheses $\theta,\theta'$ by a factor of at most
+\begin{equation}
+\label{eq:bound}
+\Lambda_k=\frac{\hat r_k\,\bar f_k+(1-\hat r_k)\,q_k}{(1-\hat r_k)\,q_k},\qquad \bar f_k=\sup_{\theta}f_k(e_k\mid\theta).
+\end{equation}
+\emph{Proof.} The factor contributed by source $k$ is $\rho_k(\theta)/\rho_k(\theta')$ with $\rho_k=\hat r_kf_k+(1-\hat r_k)q_k$, which lies in $[(1-\hat r_k)q_k,\ \hat r_k\bar f_k+(1-\hat r_k)q_k]$. $\square$
+
+Under the naive product ($\hat r_k=1$) the factor is unbounded, so one source with $f_k\to0$ at the true launch cell eliminates it. The bound also explains a limit seen in Section~\ref{sec:eval}: for a sharp source, $\bar f_k/q_k$ is large (for the cell-integrated GNSS record with $\sigma_G=1$\,km on 4\,km cells over a $320\times320$\,km area it is about $6\times10^3$), so with $\hat r_k=0.67$ one forged record can still shift the odds by up to about $10^4$ unless EM lowers $\hat r_k$.
+
+\emph{Complexity.} One EM iteration costs $O(N_m M N_c K)$ for $N_m$ classes, $M$ waypoint nodes, $N_c$ cells and $K$ sources; in Section~\ref{sec:eval} this is $3\times144\times6400\times6\approx1.7\times10^7$ operations. The breakdown count and Shapley values need at most $2^K-1$ subset fits, which reuse the stored likelihood arrays.
+
 Dempster's rule is not the main combiner: conflict is the normal case here, and its normalization can give near-certain support to a hypothesis every source rated unlikely \cite{zadeh1986}. With Bayesian (singleton) masses on the grid it reduces to the normalized product, which is our naive baseline. Subjective logic carries a statement such as ``I cannot tell whether this log was altered'' as uncertainty mass, which the Beta mapping passes to the Bayesian layer without ad hoc weights; the flat-prior ablation measures its influence.
 
 %======================================================================
@@ -212,7 +268,11 @@ reported with its ENFSI verbal equivalent \cite{enfsi2015}: 1--10 weak, $10$--$1
 \section{Explainability}
 \label{sec:xai}
 
-The module returns five artefacts. \emph{Contribution maps} $\Delta_k(\ell)=\log p(\ell\mid\E)-\log p(\ell\mid\E_{-k})$ show where each source pulled the posterior in or pushed it out. \emph{Exact Shapley values} $\phi_k$ of a scalar target, here $\log_{10}\mathrm{LR}$ for region $A$, come from the subset posteriors already used for $B(A)$; they sum to the change from prior-only to full evidence and form an evidence budget. A \emph{reliability report} lists prior and posterior $r_k$ with any flags. \emph{Value of information} ranks unanalysed source types by the expected shrinkage of the 90\% region. \emph{Trajectory clusters} show the route families behind disjoint lobes of a credible region. Reports are assembled from these quantities by a fixed template, and every report states that the finding concerns launch location only.
+The module returns five artefacts. \emph{Contribution maps} $\Delta_k(\ell)=\log p(\ell\mid\E)-\log p(\ell\mid\E_{-k})$ show where each source pulled the posterior in or pushed it out. \emph{Exact Shapley values} \cite{shapley1953} of a scalar target $v$, here $v(S)=\log_{10}\mathrm{LR}$ for region $A$ given sources $S$, are
+\begin{equation}
+\phi_k=\sum_{S\subseteq\mathcal{K}\setminus\{k\}}\frac{|S|!\,(K-|S|-1)!}{K!}\big[v(S\cup\{k\})-v(S)\big],
+\end{equation}
+computed from the subset posteriors already used for $B(A)$. They satisfy $\sum_k\phi_k=v(\mathcal{K})-v(\emptyset)$, the change from prior-only to full evidence, and so form a complete evidence budget. A \emph{reliability report} lists prior and posterior $r_k$ with any flags. \emph{Value of information} ranks unanalysed source types by the expected shrinkage of the 90\% region. \emph{Trajectory clusters} show the route families behind disjoint lobes of a credible region. Reports are assembled from these quantities by a fixed template, and every report states that the finding concerns launch location only.
 
 %======================================================================
 \section{Experimental Setup and Results}

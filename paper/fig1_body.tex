@@ -1,75 +1,76 @@
 \begin{tikzpicture}[
-  font=\sffamily\footnotesize,
-  >={Stealth[length=2.2mm,width=1.8mm]},
-  stage/.style={rounded corners=6pt, line width=0.6pt},
-  card/.style={rounded corners=4pt, fill=white, draw=#1!55, line width=0.7pt, minimum width=46mm, minimum height=13.5mm, drop shadow={opacity=0.12, shadow xshift=0.4mm, shadow yshift=-0.4mm}},
-  ttl/.style={font=\sffamily\bfseries\footnotesize, text=black!85, anchor=north west},
-  sub/.style={font=\sffamily\scriptsize, text=black!60, anchor=north west, text width=33mm, align=left, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  flow/.style={->, line width=1.1pt, draw=black!45},
+  font=\sffamily,
+  >={Stealth[length=2.6mm,width=2.2mm]},
+  card/.style={rounded corners=5pt, fill=white, draw=#1!35, line width=0.6pt, minimum width=54mm, minimum height=15mm,
+               drop shadow={opacity=0.18, shadow xshift=0.5mm, shadow yshift=-0.6mm}},
+  ttl/.style={font=\sffamily\bfseries\small, text=black!85, anchor=north west},
+  sub/.style={font=\sffamily\footnotesize, text=black!62, anchor=north west, text width=40mm, align=left,
+              execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  flow/.style={->, line width=1.4pt, draw=black!40},
 ]
-\definecolor{cA}{HTML}{0072B2}
-\definecolor{cB}{HTML}{D55E00}
-\definecolor{cC}{HTML}{009E73}
-\definecolor{cG}{HTML}{4D4D4D}
+\definecolor{cA}{HTML}{2F5D8C}
+\definecolor{cB}{HTML}{C8553D}
+\definecolor{cC}{HTML}{2A9D8F}
+\definecolor{cG}{HTML}{6B7280}
 
-% ---------------- icons
 \tikzset{
- person/.pic={\fill[#1] (0,0.17) circle (0.085); \fill[#1] (-0.15,-0.17) -- (-0.15,-0.02) arc (180:0:0.15) -- (0.15,-0.17) -- cycle;},
- doc/.pic={\fill[white] (-0.13,-0.18) rectangle (0.13,0.18); \draw[#1, line width=0.7pt] (-0.13,-0.18) -- (-0.13,0.18) -- (0.06,0.18) -- (0.13,0.11) -- (0.13,-0.18) -- cycle; \draw[#1, line width=0.5pt] (-0.07,0.07) -- (0.07,0.07) (-0.07,0) -- (0.07,0) (-0.07,-0.07) -- (0.07,-0.07);},
- drone/.pic={\draw[#1, line width=0.9pt] (-0.13,-0.13) -- (0.13,0.13) (-0.13,0.13) -- (0.13,-0.13); \foreach \x/\y in {-0.15/-0.15,0.15/0.15,-0.15/0.15,0.15/-0.15} {\draw[#1, line width=0.6pt, fill=white] (\x,\y) circle (0.065);} \fill[#1] (0,0) circle (0.045);},
- gauge/.pic={\draw[#1, line width=0.8pt] (-0.17,-0.06) arc (180:0:0.17); \draw[#1, line width=0.9pt] (0,-0.06) -- (0.09,0.07); \fill[#1] (0,-0.06) circle (0.03);},
- path/.pic={\draw[#1, line width=0.8pt, dash pattern=on 1.2pt off 1pt] (-0.17,-0.13) .. controls (-0.05,0.15) and (0.05,-0.15) .. (0.15,0.12); \fill[#1] (-0.17,-0.13) circle (0.04); \draw[#1, line width=0.7pt] (0.15,0.12) circle (0.045);},
- cycle/.pic={\draw[#1, line width=0.9pt, ->, >={Stealth[length=1.2mm]}] (0.16,0) arc (0:270:0.16); \fill[#1] (0,0) circle (0.04);},
- pin/.pic={\fill[#1] (0,-0.19) .. controls (-0.05,-0.07) and (-0.14,-0.02) .. (-0.14,0.06) arc (180:0:0.14) .. controls (0.14,-0.02) and (0.05,-0.07) .. (0,-0.19); \fill[white] (0,0.06) circle (0.05);},
- bars/.pic={\fill[#1] (-0.16,-0.16) rectangle (-0.08,0.02); \fill[#1!70] (-0.04,-0.16) rectangle (0.04,0.16); \fill[#1!45] (0.08,-0.16) rectangle (0.16,-0.04); \draw[#1, line width=0.5pt] (-0.19,-0.16) -- (0.19,-0.16);},
- shield/.pic={\fill[#1] (0,0.18) -- (0.15,0.12) -- (0.15,0.0) .. controls (0.15,-0.1) and (0.06,-0.16) .. (0,-0.2) .. controls (-0.06,-0.16) and (-0.15,-0.1) .. (-0.15,0.0) -- (-0.15,0.12) -- cycle; \draw[white, line width=0.8pt] (-0.06,-0.01) -- (-0.01,-0.06) -- (0.07,0.05);},
+ person/.pic={\fill[#1] (0,0.15) circle (0.09); \fill[#1] (-0.16,-0.2) -- (-0.16,-0.05) arc (180:0:0.16) -- (0.16,-0.2) -- cycle;},
+ doc/.pic={\draw[#1, line width=0.8pt, rounded corners=0.5pt] (-0.13,-0.18) -- (-0.13,0.18) -- (0.06,0.18) -- (0.13,0.11) -- (0.13,-0.18) -- cycle; \draw[#1, line width=0.6pt] (-0.07,0.06) -- (0.07,0.06) (-0.07,-0.01) -- (0.07,-0.01) (-0.07,-0.08) -- (0.07,-0.08);},
+ drone/.pic={\draw[#1, line width=1pt] (-0.12,-0.12) -- (0.12,0.12) (-0.12,0.12) -- (0.12,-0.12); \foreach \x/\y in {-0.14/-0.14,0.14/0.14,-0.14/0.14,0.14/-0.14} {\draw[#1, line width=0.7pt] (\x,\y) circle (0.065);} \fill[#1] (0,0) circle (0.045);},
+ gauge/.pic={\draw[#1, line width=0.9pt] (-0.17,-0.06) arc (180:0:0.17); \draw[#1, line width=1pt] (0,-0.06) -- (0.09,0.08); \fill[#1] (0,-0.06) circle (0.035);},
+ route/.pic={\draw[#1, line width=0.9pt, dash pattern=on 1.4pt off 1pt] (-0.17,-0.13) .. controls (-0.05,0.15) and (0.05,-0.15) .. (0.15,0.12); \fill[#1] (-0.17,-0.13) circle (0.045); \draw[#1, line width=0.8pt] (0.15,0.12) circle (0.05);},
+ cycle/.pic={\draw[#1, line width=1pt, ->, >={Stealth[length=1.3mm]}] (0.16,0) arc (0:270:0.16); \fill[#1] (0,0) circle (0.045);},
+ pin/.pic={\fill[#1] (0,-0.2) .. controls (-0.05,-0.08) and (-0.14,-0.03) .. (-0.14,0.05) arc (180:0:0.14) .. controls (0.14,-0.03) and (0.05,-0.08) .. (0,-0.2);},
+ bars/.pic={\fill[#1] (-0.16,-0.16) rectangle (-0.08,0.02); \fill[#1] (-0.04,-0.16) rectangle (0.04,0.16); \fill[#1] (0.08,-0.16) rectangle (0.16,-0.04);},
+ shield/.pic={\fill[#1] (0,0.18) -- (0.15,0.12) -- (0.15,0.0) .. controls (0.15,-0.1) and (0.06,-0.16) .. (0,-0.2) .. controls (-0.06,-0.16) and (-0.15,-0.1) .. (-0.15,0.0) -- (-0.15,0.12) -- cycle;},
 }
-% card macro: \card{name}{x}{y}{color}{icon}{title}{subtitle}
+% \card{name}{x}{y}{colour}{icon}{title}{subtitle}
 \newcommand{\card}[7]{%
   \node[card=#4] (#1) at (#2,#3) {};
-  \fill[#4!12] ([xshift=2.5mm,yshift=-2.2mm]#1.north west) rectangle ++(7.5mm,-8.6mm);
-  \pic at ([xshift=6.25mm,yshift=-6.5mm]#1.north west) {#5=#4};
-  \node[ttl] at ([xshift=11.5mm,yshift=-1.8mm]#1.north west) {#6};
-  \node[sub] at ([xshift=11.5mm,yshift=-5.6mm]#1.north west) {#7};
+  \begin{scope}
+    \clip[rounded corners=5pt] (#1.south west) rectangle (#1.north east);
+    \fill[#4] (#1.south west) rectangle ([xshift=1.6mm]#1.north west);
+  \end{scope}
+  \fill[#4] ([xshift=8.2mm]#1.west) circle (4.6mm);
+  \pic at ([xshift=8.2mm]#1.west) {#5=white};
+  \node[ttl] at ([xshift=14.5mm,yshift=-2.2mm]#1.north west) {#6};
+  \node[sub] at ([xshift=14.5mm,yshift=-7.0mm]#1.north west) {#7};
+}
+% \panel{x0}{x1}{colour}{label}
+\newcommand{\panel}[4]{%
+  \fill[#3!8, rounded corners=8pt] (#1,-5.05) rectangle (#2,1.45);
+  \fill[#3, rounded corners=8pt] (#1,0.65) rectangle (#2,1.45);
+  \fill[#3] (#1,0.65) rectangle (#2,0.9);
+  \node[font=\sffamily\bfseries\normalsize, text=white] at ({(#1+#2)/2},1.05) {#4};
 }
 
-% ---------------- stage panels
-\fill[stage, cA!7] (-0.35,-4.75) rectangle (4.95,1.05);
-\fill[stage, cB!7] (5.65,-4.75) rectangle (11.35,1.05);
-\fill[stage, cC!7] (12.05,-4.75) rectangle (17.35,1.05);
-\node[font=\sffamily\bfseries\small, text=cA] at (2.3,0.65) {1\;\; Evidence and context};
-\node[font=\sffamily\bfseries\small, text=cB] at (8.5,0.65) {2\;\; Joint inference};
-\node[font=\sffamily\bfseries\small, text=cC] at (14.7,0.65) {3\;\; Forensic report};
+\panel{0}{6.2}{cA}{1 \; Evidence and context}
+\panel{7.1}{13.3}{cB}{2 \; Joint inference}
+\panel{14.2}{20.4}{cC}{3 \; Forensic report}
 
-% ---------------- stage 1
-\card{ex}{2.3}{-0.55}{cA}{person}{Examiner review}{Provenance and custody of each item, opinion $\omega_k$}
-\card{ev}{2.3}{-2.1}{cA}{doc}{Recovered evidence}{Logs, radar, debris, OSINT, traces}
-\card{ctx}{2.3}{-3.65}{cA}{drone}{Aircraft and weather}{Airframe class $p(m)$, wind $\mathbf{W}$}
+\card{ex}{3.1}{-0.3}{cA}{person}{Examiner review}{Provenance, custody, opinion $\omega_k$}
+\card{ev}{3.1}{-2.15}{cA}{doc}{Recovered evidence}{Logs, radar, debris, OSINT, traces}
+\card{ctx}{3.1}{-4.0}{cA}{drone}{Aircraft and weather}{Airframe class $p(m)$, wind $\mathbf{W}$}
 
-% ---------------- stage 2
-\card{pri}{8.5}{-0.55}{cB}{gauge}{Trust priors}{How much to trust each source, Beta$(\alpha_k,\beta_k)$}
-\card{bk}{8.5}{-2.1}{cB}{path}{Backward flight model}{Candidate routes traced back from the impact point}
-\card{em}{8.5}{-3.65}{cB}{cycle}{Re-weighting loop (EM)}{Scores routes and learns trust $r_k$}
-\draw[cB!70, line width=0.8pt, dashed, rounded corners=5pt] ($(bk.north west)+(-0.18,0.12)$) rectangle ($(em.south east)+(0.18,-0.12)$);
-\draw[->, cB, line width=0.9pt] ([xshift=-6mm]bk.south east) -- ([xshift=-6mm]em.north east);
-\draw[<-, cB, line width=0.9pt] ([xshift=-12mm]bk.south east) -- ([xshift=-12mm]em.north east);
+\card{pri}{10.2}{-0.3}{cB}{gauge}{Trust priors}{Beta$(\alpha_k,\beta_k)$ per source}
+\card{bk}{10.2}{-2.15}{cB}{route}{Backward flight model}{Routes traced back from impact}
+\card{em}{10.2}{-4.0}{cB}{cycle}{EM re-weighting}{Scores routes, learns trust $r_k$}
+\draw[cB!80, line width=0.9pt, dash pattern=on 3pt off 2pt, rounded corners=6pt] ($(bk.north west)+(-0.16,0.14)$) rectangle ($(em.south east)+(0.16,-0.14)$);
+\draw[->, cB, line width=1.1pt] ([xshift=-7mm]bk.south east) -- ([xshift=-7mm]em.north east);
+\draw[<-, cB, line width=1.1pt] ([xshift=-13mm]bk.south east) -- ([xshift=-13mm]em.north east);
 
-% ---------------- stage 3
-\card{map}{14.7}{-0.55}{cC}{pin}{Launch-region map}{Credible regions and likelihood ratio}
-\card{sh}{14.7}{-2.1}{cC}{bars}{Evidence budget}{What each source contributed, Shapley $\phi_k$}
-\card{rb}{14.7}{-3.65}{cC}{shield}{Robustness check}{Breakdown count $B(A)$ and conflict flags}
+\card{map}{17.3}{-0.3}{cC}{pin}{Launch-region map}{Credible regions, likelihood ratio}
+\card{sh}{17.3}{-2.15}{cC}{bars}{Evidence budget}{Shapley value $\phi_k$ per source}
+\card{rb}{17.3}{-4.0}{cC}{shield}{Robustness check}{Breakdown count $B(A)$, flags}
 
-% ---------------- flows
 \draw[flow] (ex.east) -- (pri.west);
-\draw[flow] (ev.east) -- (bk.west);
-\draw[flow] (ctx.east) -- (em.west);
+\draw[flow] (ev.east) -- ($(bk.west)+(-0.16,0)$);
+\draw[flow] (ctx.east) -- ($(em.west)+(-0.16,0)$);
 \draw[flow] (pri.south) -- ($(bk.north)+(0,0.14)$);
-\coordinate (bus) at (11.7,0);
-\draw[line width=1.1pt, draw=black!45] ($(em.east)+(0.2,0)$) -- (11.7,-3.65 |- em.east);
-\draw[line width=1.1pt, draw=black!45] (11.7,-0.55) -- (11.7,-3.65);
-\draw[flow] (11.7,-0.55) -- (map.west);
-\draw[flow] (11.7,-2.1) -- (sh.west);
-\draw[flow] (11.7,-3.65) -- (rb.west);
-% feedback to examiner
-\draw[->, line width=1pt, draw=cG!70, dashed, rounded corners=8pt] (rb.south) |- node[pos=0.75, below, font=\sffamily\scriptsize, text=cG] {Report and flags return to the examiner, who reviews them and may revise the opinions} (-0.75,-5.0) |- (ex.west);
+\draw[line width=1.4pt, draw=black!40] ($(em.east)+(0.16,0)$) -- (13.75,-4.0);
+\draw[line width=1.4pt, draw=black!40] (13.75,-0.3) -- (13.75,-4.0);
+\draw[flow] (13.75,-0.3) -- (map.west);
+\draw[flow] (13.75,-2.15) -- (sh.west);
+\draw[flow] (13.75,-4.0) -- (rb.west);
+\draw[->, line width=1.2pt, draw=cG, dash pattern=on 4pt off 3pt, rounded corners=10pt] (rb.south) |- (-0.45,-5.45) |- (ex.west);
 \end{tikzpicture}

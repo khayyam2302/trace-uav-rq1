@@ -10,5 +10,5 @@ Reproduces Tables II, Figs. 2-4 of the paper.
 Settings: 320 x 320 km domain, 4 km cells (6400), 12 x 12 stratified waypoint grid
 (TRACE_MWP=144), cell-integrated GNSS likelihood, EM <= 15 iterations,
 200 trials per random-corruption level, 100 per deception level.
-The outputs used in the paper are in ../results/.
+results.json, case.json and case_maps.npz in this folder are the outputs used in the paper.
 Requires numpy, scipy, matplotlib.
