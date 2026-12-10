@@ -60,12 +60,12 @@ Treated as an aerospace state-estimation problem, launch-origin attribution rais
 \item \emph{Forensic auditability.} Point estimates and opaque predictors do not withstand technical or legal review. A usable system must trace every posterior shift to evidence items, quantify support with standardized likelihood ratios (LRs) and expose single-source vulnerabilities.
 \end{enumerate}
 
-The contributions are as follows.
+This paper makes four contributions.
 \begin{enumerate}
-\item \emph{A physics-coupled joint formulation.} A Bayesian posterior over launch cells, open-world launch hypotheses, backward trajectories, airframe classes and per-source reliabilities. Sources are coupled through backward kinematics and wind instead of being overlaid as independent heat maps.
-\item \emph{Two-layer subjective-Bayesian reliability fusion.} Subjective logic \cite{josang2016sl} maps examiner assessments of provenance and custody into Beta priors; an expectation-maximization (EM) loop over robust mixture likelihoods \cite{box1968outlier} learns source reliability from cross-source physical consistency.
-\item \emph{Forensic explainability outputs.} LRs on the European Network of Forensic Science Institutes (ENFSI) verbal scale \cite{enfsi2015}, exact Shapley attributions \cite{shapley1953,lundberg2017shap} over all $2^K-1$ evidence subsets, and a breakdown count giving the fewest sources whose removal overturns a launch-region finding.
-\item \emph{A reproducible validation study.} A Monte Carlo benchmark of 1100 simulated incidents under random corruption and coherent multi-source deception, with five baselines including a split-conformal learned regressor, a sensitivity analysis over 1900 further incidents, and a specified protocol for real-log replay and an examiner study.
+\item \emph{A physics-coupled joint model.} We formulate launch-region attribution as Bayesian retrodiction over the launch cell, a two-segment backward trajectory, the airframe class and the reliability of each evidence source. Sources are linked through flight kinematics and wind, so each piece of evidence counts only to the extent that it is physically consistent with the others.
+\item \emph{Reliability learning with bounded influence.} Examiner assessments of provenance and chain of custody become Beta priors through subjective logic, and an expectation-maximization (EM) algorithm updates each source's reliability from its agreement with the rest. We prove that the resulting robust likelihood caps how far any single source can shift the posterior odds.
+\item \emph{Auditable forensic outputs.} The module reports likelihood ratios on the European Network of Forensic Science Institutes (ENFSI) verbal scale, exact Shapley budgets that divide the likelihood ratio among the sources, and a breakdown count, the fewest sources whose removal overturns a finding.
+\item \emph{A reproducible validation study.} We test the method on 1100 simulated incidents under random corruption and coherent deception against five baselines, including a split-conformal learned regressor, and run a sensitivity study on 1900 further incidents. The study reports where the method fails as well as where it works, and the code and data are released.
 \end{enumerate}
 
 \FINDINGSPARA
