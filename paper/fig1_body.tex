@@ -1,0 +1,75 @@
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  >={Stealth[length=2.2mm,width=1.8mm]},
+  stage/.style={rounded corners=6pt, line width=0.6pt},
+  card/.style={rounded corners=4pt, fill=white, draw=#1!55, line width=0.7pt, minimum width=46mm, minimum height=13.5mm, drop shadow={opacity=0.12, shadow xshift=0.4mm, shadow yshift=-0.4mm}},
+  ttl/.style={font=\sffamily\bfseries\footnotesize, text=black!85, anchor=north west},
+  sub/.style={font=\sffamily\scriptsize, text=black!60, anchor=north west, text width=33mm, align=left, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  flow/.style={->, line width=1.1pt, draw=black!45},
+]
+\definecolor{cA}{HTML}{0072B2}
+\definecolor{cB}{HTML}{D55E00}
+\definecolor{cC}{HTML}{009E73}
+\definecolor{cG}{HTML}{4D4D4D}
+
+% ---------------- icons
+\tikzset{
+ person/.pic={\fill[#1] (0,0.17) circle (0.085); \fill[#1] (-0.15,-0.17) -- (-0.15,-0.02) arc (180:0:0.15) -- (0.15,-0.17) -- cycle;},
+ doc/.pic={\fill[white] (-0.13,-0.18) rectangle (0.13,0.18); \draw[#1, line width=0.7pt] (-0.13,-0.18) -- (-0.13,0.18) -- (0.06,0.18) -- (0.13,0.11) -- (0.13,-0.18) -- cycle; \draw[#1, line width=0.5pt] (-0.07,0.07) -- (0.07,0.07) (-0.07,0) -- (0.07,0) (-0.07,-0.07) -- (0.07,-0.07);},
+ drone/.pic={\draw[#1, line width=0.9pt] (-0.13,-0.13) -- (0.13,0.13) (-0.13,0.13) -- (0.13,-0.13); \foreach \x/\y in {-0.15/-0.15,0.15/0.15,-0.15/0.15,0.15/-0.15} {\draw[#1, line width=0.6pt, fill=white] (\x,\y) circle (0.065);} \fill[#1] (0,0) circle (0.045);},
+ gauge/.pic={\draw[#1, line width=0.8pt] (-0.17,-0.06) arc (180:0:0.17); \draw[#1, line width=0.9pt] (0,-0.06) -- (0.09,0.07); \fill[#1] (0,-0.06) circle (0.03);},
+ path/.pic={\draw[#1, line width=0.8pt, dash pattern=on 1.2pt off 1pt] (-0.17,-0.13) .. controls (-0.05,0.15) and (0.05,-0.15) .. (0.15,0.12); \fill[#1] (-0.17,-0.13) circle (0.04); \draw[#1, line width=0.7pt] (0.15,0.12) circle (0.045);},
+ cycle/.pic={\draw[#1, line width=0.9pt, ->, >={Stealth[length=1.2mm]}] (0.16,0) arc (0:270:0.16); \fill[#1] (0,0) circle (0.04);},
+ pin/.pic={\fill[#1] (0,-0.19) .. controls (-0.05,-0.07) and (-0.14,-0.02) .. (-0.14,0.06) arc (180:0:0.14) .. controls (0.14,-0.02) and (0.05,-0.07) .. (0,-0.19); \fill[white] (0,0.06) circle (0.05);},
+ bars/.pic={\fill[#1] (-0.16,-0.16) rectangle (-0.08,0.02); \fill[#1!70] (-0.04,-0.16) rectangle (0.04,0.16); \fill[#1!45] (0.08,-0.16) rectangle (0.16,-0.04); \draw[#1, line width=0.5pt] (-0.19,-0.16) -- (0.19,-0.16);},
+ shield/.pic={\fill[#1] (0,0.18) -- (0.15,0.12) -- (0.15,0.0) .. controls (0.15,-0.1) and (0.06,-0.16) .. (0,-0.2) .. controls (-0.06,-0.16) and (-0.15,-0.1) .. (-0.15,0.0) -- (-0.15,0.12) -- cycle; \draw[white, line width=0.8pt] (-0.06,-0.01) -- (-0.01,-0.06) -- (0.07,0.05);},
+}
+% card macro: \card{name}{x}{y}{color}{icon}{title}{subtitle}
+\newcommand{\card}[7]{%
+  \node[card=#4] (#1) at (#2,#3) {};
+  \fill[#4!12] ([xshift=2.5mm,yshift=-2.2mm]#1.north west) rectangle ++(7.5mm,-8.6mm);
+  \pic at ([xshift=6.25mm,yshift=-6.5mm]#1.north west) {#5=#4};
+  \node[ttl] at ([xshift=11.5mm,yshift=-1.8mm]#1.north west) {#6};
+  \node[sub] at ([xshift=11.5mm,yshift=-5.6mm]#1.north west) {#7};
+}
+
+% ---------------- stage panels
+\fill[stage, cA!7] (-0.35,-4.75) rectangle (4.95,1.05);
+\fill[stage, cB!7] (5.65,-4.75) rectangle (11.35,1.05);
+\fill[stage, cC!7] (12.05,-4.75) rectangle (17.35,1.05);
+\node[font=\sffamily\bfseries\small, text=cA] at (2.3,0.65) {1\;\; Evidence and context};
+\node[font=\sffamily\bfseries\small, text=cB] at (8.5,0.65) {2\;\; Joint inference};
+\node[font=\sffamily\bfseries\small, text=cC] at (14.7,0.65) {3\;\; Forensic report};
+
+% ---------------- stage 1
+\card{ex}{2.3}{-0.55}{cA}{person}{Examiner review}{Provenance and custody of each item, opinion $\omega_k$}
+\card{ev}{2.3}{-2.1}{cA}{doc}{Recovered evidence}{Logs, radar, debris, OSINT, traces}
+\card{ctx}{2.3}{-3.65}{cA}{drone}{Aircraft and weather}{Airframe class $p(m)$, wind $\mathbf{W}$}
+
+% ---------------- stage 2
+\card{pri}{8.5}{-0.55}{cB}{gauge}{Trust priors}{How much to trust each source, Beta$(\alpha_k,\beta_k)$}
+\card{bk}{8.5}{-2.1}{cB}{path}{Backward flight model}{Candidate routes traced back from the impact point}
+\card{em}{8.5}{-3.65}{cB}{cycle}{Re-weighting loop (EM)}{Scores routes and learns trust $r_k$}
+\draw[cB!70, line width=0.8pt, dashed, rounded corners=5pt] ($(bk.north west)+(-0.18,0.12)$) rectangle ($(em.south east)+(0.18,-0.12)$);
+\draw[->, cB, line width=0.9pt] ([xshift=-6mm]bk.south east) -- ([xshift=-6mm]em.north east);
+\draw[<-, cB, line width=0.9pt] ([xshift=-12mm]bk.south east) -- ([xshift=-12mm]em.north east);
+
+% ---------------- stage 3
+\card{map}{14.7}{-0.55}{cC}{pin}{Launch-region map}{Credible regions and likelihood ratio}
+\card{sh}{14.7}{-2.1}{cC}{bars}{Evidence budget}{What each source contributed, Shapley $\phi_k$}
+\card{rb}{14.7}{-3.65}{cC}{shield}{Robustness check}{Breakdown count $B(A)$ and conflict flags}
+
+% ---------------- flows
+\draw[flow] (ex.east) -- (pri.west);
+\draw[flow] (ev.east) -- (bk.west);
+\draw[flow] (ctx.east) -- (em.west);
+\draw[flow] (pri.south) -- ($(bk.north)+(0,0.14)$);
+\coordinate (bus) at (11.7,0);
+\draw[line width=1.1pt, draw=black!45] ($(em.east)+(0.2,0)$) -- (11.7,-3.65 |- em.east);
+\draw[line width=1.1pt, draw=black!45] (11.7,-0.55) -- (11.7,-3.65);
+\draw[flow] (11.7,-0.55) -- (map.west);
+\draw[flow] (11.7,-2.1) -- (sh.west);
+\draw[flow] (11.7,-3.65) -- (rb.west);
+% feedback to examiner
+\draw[->, line width=1pt, draw=cG!70, dashed, rounded corners=8pt] (rb.south) |- node[pos=0.75, below, font=\sffamily\scriptsize, text=cG] {Report and flags return to the examiner, who reviews them and may revise the opinions} (-0.75,-5.0) |- (ex.west);
+\end{tikzpicture}

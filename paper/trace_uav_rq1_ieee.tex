@@ -6,7 +6,7 @@
 \usepackage{booktabs,tabularx,array,multirow}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,fit,backgrounds,calc}
+\usetikzlibrary{arrows.meta,fit,backgrounds,calc,shadows}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage[hidelinks]{hyperref}
@@ -157,36 +157,8 @@ Two further rules apply. \emph{Visibility:} absence of a radar track counts as e
 
 \begin{figure*}[!t]
 \centering
-\begin{tikzpicture}[
-  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=10mm, text width=25mm, fill=white},
-  key/.style={box, draw=blue!60!black, fill=blue!6, line width=0.8pt},
-  arr/.style={-{Stealth[length=1.8mm]}, thick, gray!70!black},
-  lab/.style={font=\scriptsize, text=black, fill=white, inner sep=1pt}
-]
-\node[box] (intake)  at (0,1.9)    {Evidence intake\\provenance, custody};
-\node[box] (opinion) at (3.6,1.9)  {Subjective logic\\opinion per item};
-\node[box] (id)      at (0,-1.9)   {Identification module\\+ wind reanalysis};
-\node[box] (lik)     at (3.6,0)    {Kinematics and\\likelihoods $f_k$, $q_k$};
-\node[box] (smc)     at (8.9,-1.2) {Backward sampler\\over $(\ell,\bw,m)$};
-\node[key] (em)      at (8.9,1.2)  {Robust reweighting\\and EM on $r_k$};
-\node[box] (out)     at (13.6,1.2) {Posterior map,\\credible regions, LR};
-\node[box] (xai)     at (13.6,-1.2){Subset posteriors:\\Shapley, $B(A)$};
-\begin{scope}[on background layer]
-\node[draw, dashed, rounded corners=3pt, fill=gray!6, fit=(smc)(em), inner xsep=34pt, inner ysep=6pt] (loop) {};
-\end{scope}
-\node[font=\scriptsize, anchor=north] at (loop.south) {EM loop, $t=1,\dots,T_{\mathrm{EM}}$};
-\draw[arr] (intake) -- node[lab, above=3pt] {$\omega_k$} (opinion);
-\draw[arr] (opinion.east) -- node[lab, above=2pt] {Beta$(\alpha_k,\beta_k)$} (opinion.east -| loop.west) |- (em.west);
-\draw[arr] (intake.south) |- node[lab, pos=0.75, above=1pt] {$\E$} (lik.west);
-\draw[arr] (id.east) -| node[lab, pos=0.3, below=1pt] {$p(m\mid\E_{\mathrm{ID}}),\ \bW$} (lik.south);
-\draw[arr] (lik.east) -- node[lab, above=2pt] {$f_k,\ q_k$} ++(1.1,0) |- (smc.west);
-\draw[arr] ([xshift=-5mm]smc.north) -- node[lab, left=1pt] {$\{\ell^{(i)},\bw^{(i)},m^{(i)}\}$} ([xshift=-5mm]em.south);
-\draw[arr] ([xshift=5mm]em.south) -- node[lab, right=1pt] {$\hat r_k^{(t)}$} ([xshift=5mm]smc.north);
-\draw[arr] (em.east -| loop.east) -- node[lab, above=2pt] {$p(\ell\mid\E),\ \hat r_k$} (out.west);
-\draw[arr] (out) -- node[lab, right=1pt] {$\{p(\ell\mid\E_S)\}_{S\subseteq\E}$} (xai);
-\draw[arr, dashed] (xai.west) -- node[lab, above=2pt] {$\phi_k,\ B(A)$, flags} (xai.west -| loop.east);
-\end{tikzpicture}
-\caption{Module pipeline with the data objects passed between stages. Examiner opinions $\omega_k=(b_k,d_k,u_k,a_k)$ become Beta priors on $r_k$; the backward sampler and EM reweighting (dashed box) infer launch cell and reliabilities jointly; subset posteriors give Shapley values $\phi_k$ and the breakdown count $B(A)$, which return to the examiner.}
+\resizebox{\textwidth}{!}{\input{fig1_body}}
+\caption{Overview of the launch-region module. (1) The examiner's provenance and custody assessments, the recovered evidence, and the identified airframe class with wind enter the model. (2) Trust priors, backward flight simulation from the impact point and an EM re-weighting loop (dashed box) jointly estimate the launch region and the reliability $r_k$ of each source. (3) The report gives the launch-region map with likelihood ratios, a Shapley evidence budget and a robustness check, which return to the examiner.}
 \label{fig:pipeline}
 \end{figure*}
 
