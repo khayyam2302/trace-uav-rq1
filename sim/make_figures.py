@@ -66,7 +66,7 @@ def main():
     nf = sorted({t["level"] for t in dec})
     summary = {"meta": D["meta"]}
 
-    # ------------------------------------------------ Fig. 3 robustness
+    # ------------------------------------------------ Fig. 2 robustness
     fig, ax = plt.subplots(1, 3, figsize=(7.16, 1.95))
     for key, lab, col, mk in METHODS:
         cov, lo, hi, med, q1, q3 = [], [], [], [], [], []
@@ -204,7 +204,7 @@ def main():
                 n=len(S), cov90=float(np.mean([t["trace"]["cov90"] for t in S])) if S else None,
                 naive_cov90=float(np.mean([t["naive"]["cov90"] for t in S])) if S else None)
 
-    # ------------------------------------------------ Fig. 2 case study
+    # ------------------------------------------------ Fig. 3 case study
     C = json.load(open(os.path.join(cdir, "case.json")))
     Z = np.load(os.path.join(cdir, "case_maps.npz"))
     tx, ty = C["truth"]

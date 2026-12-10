@@ -1,7 +1,13 @@
-"""LaTeX rows for Table II. Usage: python3 make_table.py results.json"""
+"""LaTeX rows for Table III. Usage: python3 make_table.py results.json"""
 import json
 import sys
 import numpy as np
+from decimal import Decimal, ROUND_HALF_UP
+
+
+def r2(x):
+    """Round half up to two decimals, so 0.855 prints as 0.86."""
+    return str(Decimal(repr(round(float(x), 6))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
 d = json.load(open(sys.argv[1]))["trials"]
 conds = [("random", 0.0), ("random", 0.25), ("random", 0.4), ("deception", 1), ("deception", 2)]
@@ -22,5 +28,5 @@ for key, lab in names:
         cov = np.mean([s["cov90"] for s in S])
         area = np.median([s["area90"] for s in S])
         c = cllr([s["lr_true"] for s in S], [s["lr_false"] for s in S])
-        cells.append(f"{cov:.2f} & {area:.0f} & {c:.2f}")
+        cells.append(f"{r2(cov)} & {area:.0f} & {r2(c)}")
     print(lab + " & " + " & ".join(cells) + r" \\")

@@ -1,9 +1,9 @@
 # TRACE-UAV RQ1 Tier-1 simulation
 
-Reproduces Tables II, Figs. 2-4 of the paper.
+Reproduces Table III and Figs. 2-5 of the paper.
 
     python3 trace_sim.py OUTDIR            # 1100 trials, ~28 min on 4 cores
-    python3 case_study.py OUTDIR_CASE      # Fig. 2 case (seed 5000), ~40 s
+    python3 case_study.py OUTDIR_CASE      # Fig. 3 case (seed 5000), ~40 s
     python3 make_figures.py OUTDIR OUTDIR_CASE FIGDIR
     python3 make_table.py OUTDIR/results.json
 

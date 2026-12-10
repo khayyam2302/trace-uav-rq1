@@ -1,4 +1,4 @@
-"""Case study for Fig. 2: coherent two-source deception (GNSS + OSINT).
+"""Case study for Fig. 3: coherent two-source deception (GNSS + OSINT).
 
 Usage: python3 case_study.py OUTDIR
 """

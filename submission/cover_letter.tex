@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.2cm,top=2cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.5em,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\begin{document}
+
+\begin{flushright}
+December 10, 2026
+\end{flushright}
+
+The Editor-in-Chief\\
+IEEE Transactions on Aerospace and Electronic Systems
+
+Dear Editor-in-Chief,
+
+I submit the manuscript ``Explainable Multi-Source Evidence Fusion for Launch-Region Attribution of Military Unmanned Aerial Vehicles'' for consideration as a regular paper in \emph{IEEE Transactions on Aerospace and Electronic Systems}.
+
+When a military UAV is recovered after interception or failure, investigators must estimate where it was launched from partial, noisy and sometimes forged evidence. The manuscript treats this as a Bayesian retrodiction problem. It makes four contributions:
+\begin{itemize}
+\item a joint posterior over launch cell, backward trajectory, airframe class and per-source reliability, with sources coupled through flight kinematics and wind;
+\item reliability learning by expectation maximization over robust mixture likelihoods, with subjective-logic priors from examiner assessments of provenance and chain of custody, and a bound on the influence of any single source;
+\item forensic outputs: likelihood ratios on the ENFSI verbal scale, exact Shapley evidence budgets and a breakdown count of the fewest sources that overturn a finding;
+\item a reproducible Monte Carlo study of 1100 incidents with five baselines, including a split-conformal learned regressor, and a sensitivity study of 1900 further incidents.
+\end{itemize}
+
+The work fits the journal's scope in target tracking, state estimation and multisensor data fusion. It extends the launch-point estimation line published in the Transactions (Farina \emph{et al.}, 2002; Lu \emph{et al.}, 2018; Tian \emph{et al.}, 2022) and the robust filtering of Huang \emph{et al.} (2017) to a setting with asynchronous, non-cooperative and possibly adversarial evidence.
+
+The manuscript reports the limits of the method alongside its strengths. Coverage of the 90\% regions stays at 0.79--0.86 under up to 40\% random corruption, where naive fusion falls to 0.27, but it remains below nominal, and coherent forgery of two or more sources defeats the method when no radar evidence is present. Validation on real flight logs and an examiner study are described as planned work. Code and data are available at \url{https://github.com/khayyam2302/trace-uav-rq1}; reviewer access can be arranged on request.
+
+I confirm that the manuscript is original, has not been published, and is not under consideration by any other journal or conference. I am the sole author and declare no conflict of interest. Use of AI tools is disclosed in the Acknowledgment in line with AESS policy.
+
+Thank you for considering this submission.
+
+Sincerely,
+
+\vspace{1.2cm}
+
+Muhammad Asghar Khan, Senior Member, IEEE\\
+Center for Electric Mobility and Autonomous Systems (CEMAS)\\
+Prince Mohammad Bin Fahd University (PMU), Alkhobar, Saudi Arabia\\
+m.asghar@ieee.org
+
+\end{document}

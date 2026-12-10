@@ -11,11 +11,12 @@ Paper (IEEE TAES format) and Tier-1 Monte Carlo benchmark for the launch-region 
 | `paper/references.bib` | Bibliography |
 | `paper/figures/` | Figs. 2-5 (PDF and PNG), from `sim/make_figures.py` and `sim/make_sensitivity_fig.py` |
 | `paper/trace_uav_rq1_ieee.pdf` | Compiled manuscript |
+| `submission/` | Final PDF, LaTeX source zip and cover letter for TAES |
 | `sim/` | Simulation, case study, figure and table scripts |
 | `results/results.json` | Per-trial outputs of the 1100-incident run used in the paper |
-| `results/case.json`, `results/case_maps.npz` | Fig. 2 case study (seed 5000) |
-| `results/summary.json` | Aggregate metrics behind Table II and the text |
-| `results/conformal.json` | Split-conformal baseline (Table II row) |
+| `results/case.json`, `results/case_maps.npz` | Fig. 3 case study (seed 5000) |
+| `results/summary.json` | Aggregate metrics behind Table III and the text |
+| `results/conformal.json` | Split-conformal baseline (Table III row) |
 | `results/sensitivity.json`, `results/sensitivity_summary.json` | Sensitivity study, 1900 incidents (Fig. 5) |
 
 ## Build the paper
@@ -27,7 +28,7 @@ Paper (IEEE TAES format) and Tier-1 Monte Carlo benchmark for the launch-region 
 Requires Python 3 with numpy, scipy, matplotlib and scikit-learn.
 
     python3 sim/trace_sim.py OUT            # 1100 trials, about 28 min on 4 cores
-    python3 sim/case_study.py OUT_CASE      # Fig. 2 case, about 40 s
+    python3 sim/case_study.py OUT_CASE      # Fig. 3 case, about 40 s
     python3 sim/make_figures.py OUT OUT_CASE paper/figures
     python3 sim/make_table.py OUT/results.json
     python3 sim/conformal_baseline.py OUT/results.json results/conformal.json
