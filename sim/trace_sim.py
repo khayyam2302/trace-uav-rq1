@@ -272,7 +272,7 @@ def fuse(LL, logq, logpm, keys, mode="trace", priors=None, iters=15, tol=0.01):
     a = np.array([priors[k][0] for k in keys], float)
     b = np.array([priors[k][1] for k in keys], float)
     r = a / (a + b) if mode != "naive" else np.ones(len(keys))
-    base = logpm[:, None, None] * np.ones((1, M_WP, NC), np.float32)
+    base = logpm[:, None, None] * np.ones((1, 1, NC), np.float32)   # broadcasts over waypoint nodes
     gam = np.zeros(len(keys))
     for it in range(iters if mode == "trace" else 1):
         terms = []
@@ -315,6 +315,8 @@ def murphy(LL, logpm, keys):
 
 
 # -------------------------------------------------------------- metrics
+LEVELS = [round(0.80 + 0.005 * i, 3) for i in range(40)] + [0.999]
+
 def hpd(post, level=0.9):
     o = np.argsort(-post)
     c = np.cumsum(post[o])
@@ -353,7 +355,12 @@ def evaluate(post, tr, rng_false):
     lrt, pt = lr_of(post, A_t)
     lrf, pf = lr_of(post, A_f)
     mx = np.argmax(post)
-    return dict(cov90=bool(S90[tc]), cov50=bool(S50[tc]),
+    # conformity score: posterior mass of cells at least as probable as the true cell
+    hpd_mass = float(post[post >= post[tc]].sum())
+    # area of the HPD region at a grid of levels, for conformal recalibration
+    srt = np.cumsum(np.sort(post)[::-1])
+    area_lv = [float((np.searchsorted(srt, lv) + 1) * CELL ** 2) for lv in LEVELS]
+    return dict(cov90=bool(S90[tc]), cov50=bool(S50[tc]), hpd_mass=hpd_mass, area_lv=area_lv,
                 area90=float(S90.sum() * CELL ** 2),
                 logscore=float(np.log(post[tc] + 1e-300)),
                 err_km=float(np.hypot(CX[mx] - tr["lx"], CY[mx] - tr["ly"])),
@@ -440,6 +447,18 @@ def main():
             res = pool.map(run_trial, jobs, chunksize=2)
         for m in ["trace", "naive", "single"]:
             print(m, "cov90", np.mean([r[m]["cov90"] for r in res]), "cov50", np.mean([r[m]["cov50"] for r in res]))
+        return
+    if "--calib" in sys.argv:
+        # held-out calibration incidents for the conformal HPD level (seeds disjoint from the main run)
+        n = int(sys.argv[sys.argv.index("--calib") + 1])
+        levs = [0.0, 0.1, 0.25, 0.4]
+        jobs = [(5000000 + i, "random", levs[i % 4]) for i in range(n)]
+        t0 = time.time()
+        with Pool(4) as pool:
+            res = pool.map(run_trial, jobs, chunksize=2)
+        with open(out + "/calib.json", "w") as f:
+            json.dump(dict(meta=dict(n=n, runtime_s=time.time() - t0), trials=res), f)
+        print("calib done", len(res), round(time.time() - t0, 1), "s")
         return
     n_rand = 6 if quick else 200
     n_dec = 4 if quick else 100

@@ -1,0 +1,218 @@
+{
+ "trace": {
+  "q": 0.9747887745400983,
+  "q_in_grid": true,
+  "random0.0": {
+   "cov_raw": 0.855,
+   "cov_conf": 0.895,
+   "area_raw": 48.0,
+   "area_conf": 64.0,
+   "n": 200
+  },
+  "random0.1": {
+   "cov_raw": 0.785,
+   "cov_conf": 0.86,
+   "area_raw": 136.0,
+   "area_conf": 351.32407852831454,
+   "n": 200
+  },
+  "random0.25": {
+   "cov_raw": 0.85,
+   "cov_conf": 0.885,
+   "area_raw": 96.0,
+   "area_conf": 366.6481570566291,
+   "n": 200
+  },
+  "random0.4": {
+   "cov_raw": 0.83,
+   "cov_conf": 0.895,
+   "area_raw": 704.0,
+   "area_conf": 4731.500240528985,
+   "n": 200
+  },
+  "deception1": {
+   "cov_raw": 0.81,
+   "cov_conf": 0.94,
+   "area_raw": 592.0,
+   "area_conf": 1615.8889423397743,
+   "n": 100
+  },
+  "deception2": {
+   "cov_raw": 0.34,
+   "cov_conf": 0.37,
+   "area_raw": 64.0,
+   "area_conf": 199.32407852831454,
+   "n": 100
+  },
+  "deception3": {
+   "cov_raw": 0.34,
+   "cov_conf": 0.36,
+   "area_raw": 64.0,
+   "area_conf": 143.66203926415727,
+   "n": 100
+  },
+  "random_all_cov_conf": 0.88375
+ },
+ "flat": {
+  "q": 0.9962528651910083,
+  "q_in_grid": true,
+  "random0.0": {
+   "cov_raw": 0.84,
+   "cov_conf": 0.915,
+   "area_raw": 48.0,
+   "area_conf": 85.01146076403325,
+   "n": 200
+  },
+  "random0.1": {
+   "cov_raw": 0.72,
+   "cov_conf": 0.865,
+   "area_raw": 112.0,
+   "area_conf": 371.0802253482327,
+   "n": 200
+  },
+  "random0.25": {
+   "cov_raw": 0.78,
+   "cov_conf": 0.91,
+   "area_raw": 64.0,
+   "area_conf": 245.58595573024934,
+   "n": 200
+  },
+  "random0.4": {
+   "cov_raw": 0.71,
+   "cov_conf": 0.825,
+   "area_raw": 200.0,
+   "area_conf": 1741.3294486278564,
+   "n": 200
+  },
+  "deception1": {
+   "cov_raw": 0.79,
+   "cov_conf": 0.93,
+   "area_raw": 504.0,
+   "area_conf": 2027.2392192801444,
+   "n": 100
+  },
+  "deception2": {
+   "cov_raw": 0.3,
+   "cov_conf": 0.38,
+   "area_raw": 56.0,
+   "area_conf": 93.01146076403325,
+   "n": 100
+  },
+  "deception3": {
+   "cov_raw": 0.28,
+   "cov_conf": 0.32,
+   "area_raw": 48.0,
+   "area_conf": 85.01146076403325,
+   "n": 100
+  },
+  "random_all_cov_conf": 0.87875
+ },
+ "fixed": {
+  "q": 0.96943511749002,
+  "q_in_grid": true,
+  "random0.0": {
+   "cov_raw": 0.86,
+   "cov_conf": 0.9,
+   "area_raw": 56.0,
+   "area_conf": 80.0,
+   "n": 200
+  },
+  "random0.1": {
+   "cov_raw": 0.795,
+   "cov_conf": 0.855,
+   "area_raw": 160.0,
+   "area_conf": 498.5771279041921,
+   "n": 200
+  },
+  "random0.25": {
+   "cov_raw": 0.86,
+   "cov_conf": 0.875,
+   "area_raw": 136.0,
+   "area_conf": 637.0199476646724,
+   "n": 200
+  },
+  "random0.4": {
+   "cov_raw": 0.855,
+   "cov_conf": 0.9,
+   "area_raw": 1216.0,
+   "area_conf": 6573.313837125763,
+   "n": 200
+  },
+  "deception1": {
+   "cov_raw": 0.83,
+   "cov_conf": 0.94,
+   "area_raw": 680.0,
+   "area_conf": 1995.2123236327363,
+   "n": 100
+  },
+  "deception2": {
+   "cov_raw": 0.34,
+   "cov_conf": 0.37,
+   "area_raw": 80.0,
+   "area_conf": 262.192375968064,
+   "n": 100
+  },
+  "deception3": {
+   "cov_raw": 0.34,
+   "cov_conf": 0.36,
+   "area_raw": 64.0,
+   "area_conf": 173.28856395209604,
+   "n": 100
+  },
+  "random_all_cov_conf": 0.8825
+ },
+ "naive": {
+  "q": 1.0,
+  "q_in_grid": false,
+  "random0.0": {
+   "cov_raw": 0.82,
+   "cov_conf": 1.0,
+   "area_raw": 48.0,
+   "area_conf": NaN,
+   "n": 200
+  },
+  "random0.1": {
+   "cov_raw": 0.545,
+   "cov_conf": 0.965,
+   "area_raw": 48.0,
+   "area_conf": NaN,
+   "n": 200
+  },
+  "random0.25": {
+   "cov_raw": 0.515,
+   "cov_conf": 0.965,
+   "area_raw": 48.0,
+   "area_conf": NaN,
+   "n": 200
+  },
+  "random0.4": {
+   "cov_raw": 0.265,
+   "cov_conf": 0.945,
+   "area_raw": 32.0,
+   "area_conf": NaN,
+   "n": 200
+  },
+  "deception1": {
+   "cov_raw": 0.21,
+   "cov_conf": 0.91,
+   "area_raw": 32.0,
+   "area_conf": NaN,
+   "n": 100
+  },
+  "deception2": {
+   "cov_raw": 0.15,
+   "cov_conf": 0.87,
+   "area_raw": 32.0,
+   "area_conf": NaN,
+   "n": 100
+  },
+  "deception3": {
+   "cov_raw": 0.05,
+   "cov_conf": 0.92,
+   "area_raw": 32.0,
+   "area_conf": NaN,
+   "n": 100
+  },
+  "random_all_cov_conf": 0.96875
+ }
+}
