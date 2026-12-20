@@ -22,17 +22,9 @@ Dear Editor-in-Chief,
 
 I submit the manuscript ``Explainable Multi-Source Evidence Fusion for Launch-Region Attribution of Recovered Unmanned Aerial Vehicles'' for consideration as a regular paper in \emph{IEEE Transactions on Information Forensics and Security}.
 
-When a UAV is recovered after a crash or an interception, investigators must state where it was launched. The aircraft is usually non-cooperative: its log may be destroyed, wiped or forged, and the external evidence is partial and sometimes planted. The manuscript treats this as Bayesian retrodiction and does not assume that an onboard log survives. It makes four contributions:
-\begin{itemize}
-\item a joint posterior over launch cell, route, airframe class and per-source reliability, with sources coupled through flight kinematics, wind and a latent route-detour factor;
-\item examiner-based reliability priors refined by expectation maximization inside a robust mixture likelihood, a proof that this bounds the influence of any single source, and split-conformal recalibration of the credible region;
-\item forensic outputs: likelihood ratios on the ENFSI verbal scale, exact Shapley evidence budgets and a breakdown count of the fewest sources that overturn a finding;
-\item validation on 1100 simulated incidents with a 1900-incident sensitivity study, and on 199 real flights from public PX4 autopilot logs.
-\end{itemize}
+When a UAV is recovered after a crash or an interception, investigators must state where it was launched, usually without a usable onboard log and from evidence that may be partial or planted. The manuscript treats this as Bayesian retrodiction. It couples all sources through flight kinematics, learns per-source reliability inside a robust likelihood with bounded single-source influence, calibrates the credible region by split conformal prediction, and reports likelihood ratios, Shapley evidence budgets and a breakdown count.
 
-The work fits the journal's scope in forensic analysis and evidence evaluation under adversarial manipulation. It relates to work published in the Transactions on drone pilot identification (Shoufan \emph{et al.}, 2018) and on GNSS spoofing detection by cross-sensor consistency (Ceccato \emph{et al.}, 2021), and extends the consistency idea from one device to independent evidence sources.
-
-The manuscript reports the limits of the method alongside its strengths. On real flights with no onboard log, the method covers the launch point in 0.60 of flights against 0.24 for naive fusion; its raw regions under-cover on indirect routes, and conformal calibration restores coverage to 0.85 at the cost of larger regions. Coherent forgery of two or more sources still defeats it without independent physical evidence. An examiner study is described as planned work. Code, data and flight identifiers are available at \url{https://github.com/khayyam2302/trace-uav-rq1}; reviewer access can be arranged on request.
+The method is tested on 1100 simulated incidents and on 199 real flights from public PX4 logs. With no onboard log it covers the launch point in 0.60 of real flights against 0.24 for naive fusion, and calibration raises coverage to 0.85. The limits are stated plainly, including the failure under coherent forgery of two or more sources. The work relates to drone forensics and spoofing detection published in the Transactions. Code and data are at \url{https://github.com/khayyam2302/trace-uav-rq1}.
 
 I confirm that the manuscript is original, has not been published, and is not under consideration by any other journal or conference. I am the sole author and declare no conflict of interest.
 
